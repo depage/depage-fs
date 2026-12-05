@@ -1,18 +1,17 @@
 RM = rm -rf
 
-all: doc
+all: test doc
 
 doc:
 	cd Docs ; git clone https://github.com/depage/depage-docu.git depage-docu || true
-	doxygen Docs/Doxyfile
-	cp -r Docs/depage-docu/www/lib Docs/html/
+	( cat Docs/Doxyfile ; echo "PROJECT_NUMBER=$(VERSION)" ) | doxygen -
+
+test:
+	$(MAKE) -C Tests/docker test
 
 clean:
-	$(RM) Docs/depage-docu/ Docs/html/
+	$(RM) Docs/depage-docu/ Docs/html/ vendor/ Tests/.phpunit.cache/
 
-.PHONY: all
-.PHONY: clean
-.PHONY: test
-.PHONY: doc
+.PHONY: all test clean doc
 
 
