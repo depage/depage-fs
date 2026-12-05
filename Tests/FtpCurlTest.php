@@ -3,21 +3,26 @@
 namespace Depage\Fs\Tests;
 
 use Depage\Fs\Tests\TestClasses\FtpCurlTestClass;
-use PHPUnit\Framework\TestCase;
 
-class FtpCurlTest extends TestCase
+// FtpCurlTest talks to the remote ftp server, so it extends the base class
+// that skips the tests when the server is unreachable
+class FtpCurlTest extends RemoteTestCase
 {
     // {{{ variables
     protected $root;
     protected $cert;
-    protected $src;
-    protected $dst;
+    protected $src = null;
+    protected $dst = null;
     protected $url;
     // }}}
 
     // {{{ setUp
     protected function setUp(): void
     {
+        // the guard lives in RemoteTestCase::setUp(), which has to run first
+        // or the helper below would already talk to the unreachable server
+        parent::setUp();
+
         $this->root = __DIR__;
         $this->cert = $this->root . '/' . $GLOBALS['CA_CERT'];
         $this->src = new HelperFsLocal(!empty($GLOBALS['TEST_TMP_DIR']) ? $GLOBALS['TEST_TMP_DIR'] . '/Temp' : $this->root . '/Temp');
@@ -39,6 +44,12 @@ class FtpCurlTest extends TestCase
     // {{{ tearDown
     protected function tearDown(): void
     {
+        // setUp() skips when the server is unreachable, so the helpers were
+        // never created and there is nothing to tear down
+        if ($this->src === null || $this->dst === null) {
+            return;
+        }
+
         FtpCurlTestClass::disconnect();
 
         $this->assertTrue($this->src->tearDown());

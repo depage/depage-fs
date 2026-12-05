@@ -36,5 +36,11 @@ jobs:
         if: matrix.php-version == '8.3'
         run: vendor/bin/phpcs -p
 
+      # DEPAGE_REQUIRE_SERVER=1 turns the "no remote test server available"
+      # skip into a failure: setup-services.sh above starts sshd and vsftpd,
+      # so a run without them means that step did not happen and must not
+      # look like a green build.
       - name: Run tests
+        env:
+          DEPAGE_REQUIRE_SERVER: "1"
         run: vendor/bin/phpunit --configuration Tests/PHPUnit.xml

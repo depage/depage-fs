@@ -13,6 +13,19 @@ class FsFileTest extends OperationsTestCase
         return $this->src;
     }
     // }}}
+    // {{{ requiresServer
+    /**
+     * @brief requiresServer
+     *
+     * this class only uses the local file scheme, so it runs everywhere
+     *
+     * @return bool
+     **/
+    protected function requiresServer(): bool
+    {
+        return false;
+    }
+    // }}}
     // {{{ createTestObject
     protected function createTestObject($override = array())
     {

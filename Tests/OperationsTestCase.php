@@ -9,14 +9,31 @@ abstract class OperationsTestCase extends TestCase
 {
     // {{{ variables
     protected $root;
-    protected $src;
-    protected $dst;
-    protected $fs;
+    protected $src = null;
+    protected $dst = null;
+    protected $fs = null;
     // }}}
 
     // {{{ setUp
     protected function setUp(): void
     {
+        // the subclasses that talk to the remote server need it for every
+        // test, so an unreachable one skips the whole class instead of
+        // failing each test on its own
+        if (!depage_fs_server_available() && $this->requiresServer()) {
+            if (depage_fs_server_required()) {
+                // in CI the server is set up by the workflow, so a run without
+                // one means the setup step did not happen: fail, do not skip
+                $this->fail(
+                    "the remote test server is not reachable, but this run "
+                    . "requires one. REMOTE_HOST=" . ($GLOBALS['REMOTE_HOST'] ?? '')
+                    . "\n\nStart it locally with:\n\n    make -C Tests/docker test"
+                );
+            }
+
+            $this->markTestSkipped('no remote test server available');
+        }
+
         $this->root = __DIR__;
         $this->src = $this->createSrc();
         $this->dst = $this->createDst();
@@ -28,9 +45,29 @@ abstract class OperationsTestCase extends TestCase
         $this->fs = $this->createTestObject();
     }
     // }}}
+    // {{{ requiresServer
+    /**
+     * @brief requiresServer
+     *
+     * whether the tests of this class talk to the remote server. The local
+     * only subclasses return false here and run everywhere.
+     *
+     * @return bool
+     **/
+    protected function requiresServer(): bool
+    {
+        return true;
+    }
+    // }}}
     // {{{ tearDown
     protected function tearDown(): void
     {
+        // setUp() skips when the server is unreachable, so the helpers were
+        // never created and there is nothing to tear down
+        if ($this->src === null || $this->dst === null) {
+            return;
+        }
+
         $this->assertTrue($this->src->tearDown());
         $this->assertTrue($this->dst->tearDown());
 
