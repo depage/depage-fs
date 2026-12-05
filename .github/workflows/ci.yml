@@ -1,4 +1,4 @@
-name: tests
+name: CI
 
 on:
   push:
@@ -43,4 +43,4 @@ jobs:
       - name: Run tests
         env:
           DEPAGE_REQUIRE_SERVER: "1"
-        run: vendor/bin/phpunit --configuration Tests/PHPUnit.xml
+        run: vendor/bin/phpunit --configuration Tests/PhpUnit.xml
