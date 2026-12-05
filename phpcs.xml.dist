@@ -8,6 +8,9 @@
     <exclude-pattern type="relative">^Tests/Report/</exclude-pattern>
     <exclude-pattern type="relative">^Tests/Temp/</exclude-pattern>
     <exclude-pattern type="relative">^Tests/docker/</exclude-pattern>
+    <exclude-pattern type="relative">^Docs/depage-docu/</exclude-pattern>
+    <exclude-pattern type="relative">^Docs/html/</exclude-pattern>
+    <exclude-pattern type="relative">^node_modules/</exclude-pattern>
 
     <arg name="basepath" value="."/>
     <arg name="colors"/>
