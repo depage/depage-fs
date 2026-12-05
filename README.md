@@ -107,7 +107,7 @@ matrix of php versions (8.3, 8.4, 8.5) in parallel.
 Only Tests/FtpCurlErrorTest.php and the local tests run without those servers:
 
 ```sh
-vendor/bin/phpunit --configuration Tests/PHPUnit.xml --filter FtpCurlErrorTest
+vendor/bin/phpunit --configuration Tests/PhpUnit.xml --filter FtpCurlErrorTest
 ```
 
 PHP compatibility

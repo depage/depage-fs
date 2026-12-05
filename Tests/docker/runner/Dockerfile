@@ -29,4 +29,4 @@ COPY Tests/docker/runner/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.s
 RUN chmod 755 /usr/local/bin/docker-entrypoint.sh
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
-CMD ["vendor/bin/phpunit", "--configuration", "Tests/PHPUnit.xml"]
+CMD ["vendor/bin/phpunit", "--configuration", "Tests/PhpUnit.xml"]
