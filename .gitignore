@@ -7,3 +7,7 @@
 /Tests/Report/
 /Tests/.phpunit.cache/
 /Tests/docker/ssl/ca.pem
+
+# doxygen theme and generated documentation
+/Docs/depage-docu/
+/Docs/html/

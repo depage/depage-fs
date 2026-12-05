@@ -1,4 +1,5 @@
 RM = rm -rf
+VERSION = $(shell git describe --tags --abbrev=0)
 
 all: test doc
 
